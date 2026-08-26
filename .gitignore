@@ -10,7 +10,8 @@ env/
 
 # Django
 *.log
-db.sqlite3
+*.sqlite
+*.sqlite3
 
 # Environment variables / secrets
 .env
