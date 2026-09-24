@@ -4,7 +4,7 @@ from .views import TeamViewSet, ProjectViewSet, TaskViewSet, login, me, my_tasks
 router = DefaultRouter()
 
 router.register('teams', TeamViewSet)
-router.register('projects', ProjectViewSet)
+router.register('projects', ProjectViewSet, basename='project')
 router.register('tasks', TaskViewSet)
 
 urlpatterns = router.urls

@@ -15,9 +15,13 @@ class TeamViewSet(viewsets.ModelViewSet):
 
 
 class ProjectViewSet(viewsets.ModelViewSet):
-    queryset = Project.objects.all()
     serializer_class = ProjectSerializer
+    permission_classes = [IsAuthenticated]
 
+    def get_queryset(self):
+        return Project.objects.filter(
+            team__members=self.request.user
+        )
 
 class TaskViewSet(viewsets.ModelViewSet):
     queryset = Task.objects.all()
